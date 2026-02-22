@@ -2,14 +2,43 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Browser JS Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>rock paper scissors</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
-  <button id="mode">
-    <div class ="toggle"></div>
-  </button>
+<body>
+  <paragraph>
+    rock paper scissors
+  </paragraph>
+  <button class="rock" onclick="
+  const rock = Math.random();
+  if(rock>=0 && rock <=1/3)
+  alert('computer chose rock\nDRAW!');
+  else if(rock>1/3 && rock <= 2/3)
+  alert ('computer chose paper\nLOSE!');
+  else if(rock>2/3 && rock <1)
+  alert ('computer chose scissor\nWIN!');
+  ">rock</button>
+  <button class="paper" onclick="
+  let paper=Math.random();
+  if(paper>=0 && paper <=1/3)
+  alert('computer chose rock\nWIN!');
+  else if(paper>1/3 && paper <= 2/3)
+  alert ('computer chose paper\nDRAW!');
+  else if(paper>2/3 && paper <1)
+  alert ('computer chose scissor\nLOSE!');
+  ">paper</button>
+  <button class="scissor" onclick="
+  let scissor = Math.random();
+  
+  if(scissor>=0 && scissor <=1/3)
+  alert('computer chose rock\nLOSE!');
+  else if(scissor>1/3 && scissor <= 2/3)
+  alert ('computer chose paper\nWIN!');
+  else if(scissor>2/3 && scissor <1)
+  alert ('computer chose scissor\nDRAW!');
+  ">scissor</button>
 
   <script src="javascript.js"></script>
 </body>
