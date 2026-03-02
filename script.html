@@ -12,23 +12,37 @@
     rock paper scissor
   </p>
   <button class="rock" onclick="
-  // let computerMove1 = pickComputerMove();
-  result('ROCK');
-  // alert(`Computer chose ${computerMove1}.\n${result1}`);
+  getResult('ROCK');
   ">rock</button>
 
   <button class="paper" onclick="
-  // let computerMove2 = pickComputerMove();
-  result('PAPER');
-  // alert(`Computer chose ${computerMove2}.\n${result2}`);
+  getResult('PAPER');
   ">paper</button>
 
   <button class="scissor" onclick="
-  // let computerMove3 = pickComputerMove();
-  result('SCISSOR');
+  getResult('SCISSOR');
   ">scissor</button>
 
+  <button class="reset" onclick="
+  resetScores();
+  // score.wins = 0;
+  // score.losses = 0;
+  // score.draws = 0;
+  ">reset button</button>
+
   <script>
+    // const score = JSON.parse(localStorage.getItem('score')) ||
+    // {
+    //   wins : 0, 
+    //   losses : 0, 
+    //   draws : 0 
+    // };
+    let score = JSON.parse(localStorage.getItem('score')) ||
+    {
+      wins: 0,
+      losses: 0,
+      draws : 0
+    };
     function pickComputerMove()
     {
       let computerMove = '';
@@ -41,7 +55,7 @@
         computerMove = 'SCISSOR';
       return computerMove;
     }
-    function result(playerMove)
+    function getResult(playerMove)
     {
       let computerMove = pickComputerMove();
       let result = '';
@@ -72,8 +86,26 @@
           result = 'Draw!';
           break;
       }
-        alert(`Computer chose ${computerMove}.\n${result}`);
-      // return result;
+      if(result === 'You win!')
+        score.wins++;
+      else if(result === 'You lose!')
+        score.losses++;
+      else if(result === 'Draw!')
+        score.draws++;
+      // localStorage.setItem('score', JSON.stringify(score));
+      localStorage.setItem('score', JSON.stringify(score));
+      
+
+      alert(`Computer chose ${computerMove}.\n${result}
+      Wins: ${score.wins}   losses: ${score.losses}    Draws: ${score['draws']}`);
+    }
+    function resetScores()
+    {
+      score.wins = 0;
+      score.losses = 0;
+      score.draws = 0;
+      localStorage.setItem('score',JSON.stringify(score));
+      // localStorage.setItem('score', JSON.stringify(score));
     }
   </script>
 </body>
