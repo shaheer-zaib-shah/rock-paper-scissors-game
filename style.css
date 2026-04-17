@@ -1,0 +1,72 @@
+body{
+  background-color: rgb(25,25,25);
+}
+.game-heading{
+  color: white;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 40px;
+  font-weight: bold;
+}
+.move-buttons{
+  height : 140px;
+  width : 140px;
+
+  border-radius: 50%;
+  border: 3px solid white;
+  background-color: black;
+
+  color: white;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 70px;
+  font-weight: bold;
+  cursor: pointer;
+  
+}
+.js-result , .js-moves , .js-scores
+{
+  color: white;
+  font-family: Arial, Helvetica, sans-serif ;
+}
+.js-result
+{
+  font-size: 25px;
+  font-weight: bold;
+}
+.js-moves , .js-scores
+{
+  font-size: 16px;
+}
+.reset
+{
+  font-size: 16px;
+  padding-right: 10px;
+  padding-left: 10px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.match-info
+{
+  display: flex;
+  flex-direction: column;
+  /* gap: 20px; */
+}
+.js-result {
+  margin-bottom: 10px; /* smaller gap before js-moves */
+}
+.js-moves {
+  margin-bottom: 20px; /* keep normal gap before js-scores */
+}
+/* .moves{
+  display: ;
+} */
+ .js-result:empty
+ , .js-moves:empty
+ {
+  display: none;
+ }
+ .emoji
+ {
+  font-size: 50px;
+  
+ }

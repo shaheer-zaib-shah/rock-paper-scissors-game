@@ -8,42 +8,105 @@
 </head>
 
 <body>
-  <p>
-    rock paper scissor
+  <p class="game-heading">
+    Rock Paper Scissor
   </p>
-  <button class="rock" onclick="
+
+  <div class = "moves">
+  <button class="rock move-buttons" onclick="
   getResult('ROCK');
-  ">rock</button>
+  ">✊</button>
 
-  <button class="paper" onclick="
+  <button class="paper move-buttons" onclick="
   getResult('PAPER');
-  ">paper</button>
+  " >✋</button>
 
-  <button class="scissor" onclick="
+  <button class="scissor move-buttons" onclick="
   getResult('SCISSOR');
-  ">scissor</button>
-
+  ">✌️</button>
+  </div>
+  <div class="match-info">
+    <P class="js-result"></P>
+    <p class="js-moves"></p>
+    <p class = "js-scores"></p>
+  </div>
   <button class="reset" onclick="
   resetScores();
-  // score.wins = 0;
-  // score.losses = 0;
-  // score.draws = 0;
-  ">reset button</button>
+  ">reset button
+  </button>
+  <!-- <input placeholder="cost of product" class="js-costOfProduct" 
+  onkeydown="
+  document.querySelector('.js-calculationResult').innerHTML += (event.key)"
+  > -->
+
+  <!-- <button onclick="
+  calculateTotal(); -->
+  <!-- ">calculate</button> -->
+  
+  <!-- <p class="js-calculationResult" ></p> -->
 
   <script>
-    // const score = JSON.parse(localStorage.getItem('score')) ||
-    // {
-    //   wins : 0, 
-    //   losses : 0, 
-    //   draws : 0 
-    // };
+
+    // const inputElement = document.querySelector('.js-costOfProduct');
+
+    // inputElement.addEventListener('keydown', function(event){
+    //   if(event.key==='Enter')
+    //     calculateTotal();
+    // })
+
+
+    // function calculateTotal()
+    //   {
+    //     // const inputElement = document.querySelector('.js-costOfProduct');
+    //     let cost = Number(inputElement.value);
+    //     if(cost <= 40)
+    //       cost+=10;
+    //     document.querySelector('.js-calculationResult').innerHTML =
+    //     `Total cost: ${cost}`;
+    //   }
     let score = JSON.parse(localStorage.getItem('score')) ||
     {
       wins: 0,
       losses: 0,
       draws : 0
     };
-    function pickComputerMove()
+
+
+    updateScore();
+
+    function updateMoves(playerMove,computerMove)
+    {
+      if(playerMove=='ROCK')
+        playerMove = '✊'
+      else if(playerMove=='PAPER')
+        playerMove = '✋'
+      else if(playerMove=='SCISSOR')
+        playerMove = '✌️'
+
+      if(computerMove=='ROCK')
+        computerMove = '✊'
+      else if(computerMove=='PAPER')
+        computerMove = '✋'
+      else if(computerMove=='SCISSOR')
+        computerMove = '✌️'
+
+      document.querySelector('.js-moves').innerHTML=
+      `you  <span class="emoji">${playerMove}</span>  <span class="emoji">${computerMove}</span>  computer`;
+    }
+
+    function updateResult(result)
+    {
+      document.querySelector('.js-result').innerHTML=
+      result;
+    }
+
+    function updateScore()
+    {
+      document.querySelector('.js-scores').innerHTML = 
+        `Wins: ${score.wins}   losses: ${score.losses}    Draws: ${score['draws']}`;
+    }
+
+      function pickComputerMove()
     {
       let computerMove = '';
       const scissor = Math.random();
@@ -92,12 +155,16 @@
         score.losses++;
       else if(result === 'Draw!')
         score.draws++;
-      // localStorage.setItem('score', JSON.stringify(score));
       localStorage.setItem('score', JSON.stringify(score));
-      
 
-      alert(`Computer chose ${computerMove}.\n${result}
-      Wins: ${score.wins}   losses: ${score.losses}    Draws: ${score['draws']}`);
+      updateResult(result);
+
+      updateMoves(playerMove, computerMove);
+      
+      updateScore();  
+
+      // alert(`Computer chose ${computerMove}.\n${result}
+      // Wins: ${score.wins}   losses: ${score.losses}    Draws: ${score['draws']}`);
     }
     function resetScores()
     {
@@ -105,8 +172,11 @@
       score.losses = 0;
       score.draws = 0;
       localStorage.setItem('score',JSON.stringify(score));
-      // localStorage.setItem('score', JSON.stringify(score));
+      updateScore();
+      document.querySelector('.js-result').innerHTML = "";
+      document.querySelector('.js-moves').innerHTML = "";
     }
+    
   </script>
 </body>
 </html>
